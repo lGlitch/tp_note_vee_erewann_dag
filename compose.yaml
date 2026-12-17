@@ -4,17 +4,34 @@ services:
     container_name: airflow
     ports:
       - "8080:8080"
-    command: ["standalone"]
+    command: bash -c "airflow db migrate && airflow connections import --overwrite /opt/airflow/connections.json; airflow standalone"
     volumes:
-      - ./etl/dags:/opt/airflow/dags
+      - ./dagetl.py:/opt/airflow/dags/dagetl.py
+      - ./connections.json:/opt/airflow/connections.json
 
   web:
     image: nginx:alpine
-    volumes:
-      - ./etl/data:/usr/share/nginx/html
+    configs:
+      - source: packets_csv
+        target: /usr/share/nginx/html/packets.csv
 
   dbdwh:
     image: postgres:latest
     environment:
       - POSTGRES_PASSWORD=password
       - POSTGRES_DB=dbdwh
+
+configs:
+  packets_csv:
+    content: |
+      id,country,request,packet_size
+      1,FR,http://duckduck.fr/1,13
+      2,ES,http://duckduck.es/2,4878
+      3,FR,http://duckduck.fr/3,23
+      4,DE,http://duckduck.de/4,457
+      5,FR,http://duckduck.fr/5,43
+      6,DE,http://duckduck.de/6,857
+      7,FR,http://duckduck.fr/7,13
+      8,GB,http://duckduck.gb/8,457
+      9,GB,http://duckduck.go/9,5157
+      10,US,http://duckduck.us/10,87

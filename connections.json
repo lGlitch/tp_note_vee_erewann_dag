@@ -1,4 +1,14 @@
 {
+  "dbdwh": {
+    "conn_type": "postgres",
+    "description": null,
+    "login": "postgres",
+    "password": "password",
+    "host": "dbdwh",
+    "port": 5432,
+    "schema": "dbdwh",
+    "extra": null
+  },
   "httpok": {
     "conn_type": "http",
     "description": null,
