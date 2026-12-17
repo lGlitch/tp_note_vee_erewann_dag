@@ -1,0 +1,11 @@
+id,country,request,packet_size
+1,FR,http://duckduck.fr/1,13
+2,ES,http://duckduck.es/2,4878
+3,FR,http://duckduck.fr/3,23
+4,DE,http://duckduck.de/4,457
+5,FR,http://duckduck.fr/5,43
+6,DE,http://duckduck.de/6,857
+7,FR,http://duckduck.fr/7,13
+8,GB,http://duckduck.gb/8,457
+9,GB,http://duckduck.go/9,5157
+10,US,http://duckduck.us/10,87

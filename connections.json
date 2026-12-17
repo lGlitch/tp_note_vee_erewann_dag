@@ -1,0 +1,12 @@
+{
+  "httpok": {
+    "conn_type": "http",
+    "description": null,
+    "login": null,
+    "password": null,
+    "host": "http://web",
+    "port": 80,
+    "schema": null,
+    "extra": "{\n  \"srv_lookup\": null\n}"
+  }
+}
